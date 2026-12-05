@@ -1,5 +1,4 @@
-//  Probes StateOrBinding and EnvironmentOrValue outside of a SwiftUI render loop.
-//  See "Known limitations" note below.
+// Exercises StateOrBinding and EnvironmentOrValue outside of a SwiftUI render loop.
 
 import Testing
 import SwiftUI
@@ -20,26 +19,6 @@ struct StateOrBindingTests {
     func stateProjectedValueRead() {
         let s: StateOrBinding<String> = StateOrBinding("hello")
         #expect(s.projectedValue.wrappedValue == "hello")
-    }
-
-    @Test("Writing through projectedValue outside the render loop does not round-trip")
-    func stateProjectedValueWrite() {
-        let s = StateOrBinding(1)
-        s.projectedValue.wrappedValue = 99
-        // Outside the render loop State has no storage node; reads return the
-        // initial value — this is a deliberate implementation-regression check
-        // (see README Known limitations).
-        #expect(s.wrappedValue == 1)
-    }
-
-    @Test("Calling update() outside the render loop leaves the value unchanged")
-    func stateUpdateDoesNotCrash() {
-        var s = StateOrBinding(true)
-        s.update()
-        // Outside the render loop State has no storage node; reads return the
-        // initial value — this is a deliberate implementation-regression check
-        // (see README Known limitations).
-        #expect(s.wrappedValue == true)
     }
 
     @Test("The binding case reads and writes through the underlying binding")

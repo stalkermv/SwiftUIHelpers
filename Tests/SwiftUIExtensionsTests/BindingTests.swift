@@ -2,6 +2,13 @@ import SwiftUI
 import Testing
 @testable import SwiftUIExtensions
 
+private struct Item: Identifiable, Equatable, Sendable {
+    let id: Int
+    var tag = ""
+}
+
+private let items = [Item(id: 1), Item(id: 2), Item(id: 3)]
+
 // Argument tables live at file scope: `@Test(arguments:)` cannot reference
 // actor-isolated statics, and these rows must be plain Sendable values.
 private let booleanGetCases: [(value: String?, expected: Bool)] = [
@@ -17,38 +24,6 @@ private let equalsGetCases: [(storedValue: Int?, expected: Bool)] = [
 
 @MainActor @Suite("Binding helpers", .tags(.bindings))
 struct BindingTests {
-    @Test("Key-path binding reads and writes selection by ID") func bindingKeyPath() {
-        struct Item: Identifiable, Equatable {
-            let id: Int
-            let name: String
-        }
-
-        let items = [
-            Item(id: 1, name: "One"),
-            Item(id: 2, name: "Two"),
-            Item(id: 3, name: "Three")
-        ]
-
-        var selected: Item? = items[0]
-        let selectedBinding = Binding<Item?>(
-            get: { selected },
-            set: { selected = $0 }
-        )
-
-        let idBinding = Binding<Int?>(
-            selectedBinding,
-            key: \.id,
-            in: items
-        )
-        #expect(idBinding.wrappedValue == 1)
-
-        idBinding.wrappedValue = 2
-        #expect(selected == items[1])
-
-        selected = nil
-        #expect(idBinding.wrappedValue == nil)
-    }
-
     @Test("Nil-coalescing binding falls back to default and writes through")
     func bindingNilCoalescingOperator() {
         var value: Int? = nil
@@ -71,61 +46,43 @@ struct BindingTests {
         #expect(nonOptionalBinding.wrappedValue == 42)
     }
 
-    // MARK: - Key-path binding matrix
+    // MARK: - Key-path binding
 
-    @Test("Setting a known ID updates the selection")
-    func keyPathBindingSetKnownID() {
-        struct Item: Identifiable, Equatable { let id: Int }
-        let items = [Item(id: 1), Item(id: 2), Item(id: 3)]
-        var selected: Item? = items[0]
-        let selBinding = Binding<Item?>(get: { selected }, set: { selected = $0 })
-        let idBinding = Binding<Int?>(selBinding, key: \.id, in: items)
-
-        idBinding.wrappedValue = 3
-        #expect(selected == items[2])
+    private func idBinding(_ selected: ValueBox<Item?>, in items: [Item]) -> Binding<Int?> {
+        Binding<Int?>(selected.binding, key: \.id, in: items)
     }
 
-    @Test("Setting an unknown ID leaves the selection unchanged")
-    func keyPathBindingSetUnknownID() {
-        struct Item: Identifiable, Equatable { let id: Int }
-        let items = [Item(id: 1), Item(id: 2)]
-        var selected: Item? = items[0]
-        let selBinding = Binding<Item?>(get: { selected }, set: { selected = $0 })
-        let idBinding = Binding<Int?>(selBinding, key: \.id, in: items)
+    @Test("The ID of the selection is read back", arguments: [Item?.none, items[1]])
+    private func keyPathBindingGet(selection: Item?) {
+        let selected = ValueBox<Item?>(selection)
 
-        idBinding.wrappedValue = 99 // unknown
-        #expect(selected == items[0]) // unchanged
+        #expect(idBinding(selected, in: items).wrappedValue == selection?.id)
     }
 
-    @Test("Setting nil clears the selection")
-    func keyPathBindingSetNil() {
-        struct Item: Identifiable, Equatable { let id: Int }
-        let items = [Item(id: 1), Item(id: 2)]
-        var selected: Item? = items[0]
-        let selBinding = Binding<Item?>(get: { selected }, set: { selected = $0 })
-        let idBinding = Binding<Int?>(selBinding, key: \.id, in: items)
+    @Test("Setting an ID updates the selection; an unknown one leaves it", arguments: [
+        (id: Int?(3), selected: Int?(3)),
+        (id: Int?(99), selected: Int?(1)),
+        (id: Int?.none, selected: Int?.none),
+    ])
+    func keyPathBindingSet(id: Int?, selected expected: Int?) {
+        let selected = ValueBox<Item?>(items[0])
 
-        idBinding.wrappedValue = nil
-        #expect(selected == nil)
+        idBinding(selected, in: items).wrappedValue = id
+
+        #expect(selected.value?.id == expected)
     }
 
     @Test("A repeated ID matches the first element")
     func keyPathBindingRepeatedID() {
-        struct Item: Identifiable, Equatable {
-            let id: Int
-            let tag: String
-        }
-        // Two items share id=1; the binding should match the first one
-        let items = [Item(id: 1, tag: "first"), Item(id: 1, tag: "second"), Item(id: 2, tag: "other")]
-        var selected: Item? = items[2]
-        let selBinding = Binding<Item?>(get: { selected }, set: { selected = $0 })
-        let idBinding = Binding<Int?>(selBinding, key: \.id, in: items)
+        let repeated = [Item(id: 1, tag: "first"), Item(id: 1, tag: "second"), Item(id: 2, tag: "other")]
+        let selected = ValueBox<Item?>(repeated[2])
 
-        idBinding.wrappedValue = 1
-        #expect(selected?.tag == "first")
+        idBinding(selected, in: repeated).wrappedValue = 1
+
+        #expect(selected.value?.tag == "first")
     }
 
-        // MARK: - boolean() — get cases (parameterized)
+    // MARK: - boolean() — get cases (parameterized)
 
     @Test("Boolean get reflects nil-ness of wrapped value", arguments: booleanGetCases)
     func booleanGet(value: String?, expected: Bool) {
