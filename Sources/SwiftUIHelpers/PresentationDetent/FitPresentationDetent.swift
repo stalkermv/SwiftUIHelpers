@@ -1,7 +1,4 @@
 import SwiftUI
-#if os(watchOS)
-import WatchKit
-#endif
 
 /// Specifies how a presented sheet should size itself relative to its content.
 ///
@@ -44,20 +41,9 @@ struct FitPresentationDetentModifier: ViewModifier {
         let safeAreaTop: CGFloat
     }
 
-    @State private var height: CGFloat
+    /// The measured height; `nil` until the content has been laid out once.
+    @State private var height: CGFloat?
     @State private var trackedSafeAreaTop: CGFloat = 0
-
-    init(initial height: CGFloat = {
-        #if os(watchOS)
-        return WKInterfaceDevice.current().screenBounds.height / 2
-        #elseif canImport(UIKit)
-        return UIScreen.main.bounds.height / 2
-        #else
-        return (NSScreen.main?.visibleFrame.height ?? 400) / 2
-        #endif
-    }()) {
-        self._height = .init(initialValue: height)
-    }
 
     func body(content: Content) -> some View {
         content
@@ -75,7 +61,7 @@ struct FitPresentationDetentModifier: ViewModifier {
                 height = result.height
                 trackedSafeAreaTop = result.safeAreaTop
             }
-            .presentationDetents([.height(height)])
+            .presentationDetents([height.map { .height($0) } ?? .medium])
     }
 
     /// Computes the resolved detent height, resetting the stuck-inset when needed.
