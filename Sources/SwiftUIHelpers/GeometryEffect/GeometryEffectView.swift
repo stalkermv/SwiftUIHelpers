@@ -21,91 +21,63 @@ public struct GeometryEffectView<Root: View, Content: View>: View {
     public var body: some View {
         root
             .hidden()
-            .modifier(GeometryProxyWrapper())
-            .overlayPreferenceValue(GeometryEffectProxyPreferenceKey.self) { proxy in
-                if let proxy {
-                    content(root, proxy)
+            .overlay {
+                // The effect runs inside the reader, where its proxy is valid.
+                GeometryReader { geometry in
+                    ZStack {
+                        content(root, GeometryEffectProxy(geometry))
+                    }
+                    .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             }
     }
 }
 
-struct GeometryProxyWrapper: ViewModifier {
-    func body(content: Content) -> some View {
-        content.overlay {
-            GeometryReader { geometry in
-                Color.clear.preference(
-                    key: GeometryEffectProxyPreferenceKey.self,
-                    value: GeometryEffectProxy(geometry)
-                )
-            }
-        }
-    }
-}
-
+/// The geometry of the view an effect is applied to.
+///
+/// The size, the safe area insets and the local and global frames are captured
+/// when the value is created. A frame in a named coordinate space is read from
+/// SwiftUI when asked for, so ask while the effect is being evaluated.
 @MainActor public struct GeometryEffectProxy: Equatable, Sendable {
-    private let localFrame: CGRect?
-    private let globalFrame: CGRect?
-    private let proxy: EquatableGeometryProxy?
+    // `GeometryProxy` is not `Sendable`; it is stored by the nonisolated
+    // initializer and only read by the main actor members below.
+    private nonisolated(unsafe) let geometry: GeometryProxy
+    private let localFrame: CGRect
+    private let globalFrame: CGRect
 
+    public let size: CGSize
     public let safeAreaInsets: EdgeInsets
 
-    public var size: CGSize {
-        proxy?.proxy.size ?? .zero
-    }
-
     public nonisolated init(_ geometry: GeometryProxy) {
+        self.geometry = geometry
         localFrame = geometry.frame(in: .local)
         globalFrame = geometry.frame(in: .global)
-
+        size = geometry.size
         safeAreaInsets = geometry.safeAreaInsets
-                proxy = EquatableGeometryProxy(geometry)
+    }
+
+    /// Two values are equal when they captured the same geometry. Frames in
+    /// named coordinate spaces are not compared.
+    public nonisolated static func == (lhs: GeometryEffectProxy, rhs: GeometryEffectProxy) -> Bool {
+        lhs.localFrame == rhs.localFrame
+            && lhs.globalFrame == rhs.globalFrame
+            && lhs.safeAreaInsets == rhs.safeAreaInsets
     }
 
     public func _frame(in coordinateSpace: CoordinateSpace) -> CGRect? {
         switch coordinateSpace {
         case .local:
-            return proxy?.proxy.frame(in: .local) ?? localFrame
+            localFrame
         case .global:
-                return proxy?.proxy.frame(in: .global) ?? globalFrame
-        case .named(_):
-            guard let result = proxy?.proxy.frame(in: coordinateSpace) else {
-                return nil
-            }
-
-            return result
+            globalFrame
+        case .named:
+            geometry.frame(in: coordinateSpace)
         default:
-            return nil
+            nil
         }
     }
 
-    public func frame(
-        in coordinateSpace: CoordinateSpace
-    ) -> CGRect {
+    public func frame(in coordinateSpace: CoordinateSpace) -> CGRect {
         _frame(in: coordinateSpace) ?? .zero
-    }
-}
-
-private struct EquatableGeometryProxy: Equatable, @unchecked Sendable {
-    let proxy: GeometryProxy
-
-    init(_ proxy: GeometryProxy) {
-        self.proxy = proxy
-    }
-
-    static func == (lhs: EquatableGeometryProxy, rhs: EquatableGeometryProxy) -> Bool {
-        true
-    }
-}
-
-struct GeometryEffectProxyPreferenceKey: PreferenceKey {
-    static let defaultValue: GeometryEffectProxy? = nil
-
-    static func reduce(value: inout Value, nextValue: () -> Value) {
-        let next = nextValue()
-        let isChanged = value != next
-        if isChanged {
-            value = next
-        }
     }
 }

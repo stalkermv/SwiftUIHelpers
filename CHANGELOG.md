@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- `geometryEffectLayer(_:)` runs the effect inside its `GeometryReader` instead of carrying the `GeometryProxy` out through a preference. The effect now has the geometry in the first layout pass, and a nested layer can no longer pick up another layer's proxy.
 - `position(point:in:)` places the view correctly when the frame is measured in `.global` or a named coordinate space. The point is now converted back to the parent's local coordinates before positioning; before, a nonlocal frame origin was added on top and the view landed off target.
 - README examples for `StateOrBinding`, `EnvironmentOrValue`, `StatefulContainer` and `SelectableArray` now match the public API and compile. The `EnvironmentOrValue` documentation shows how to pass an explicit value.
 
