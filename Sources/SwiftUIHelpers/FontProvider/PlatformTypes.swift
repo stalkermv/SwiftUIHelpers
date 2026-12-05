@@ -23,7 +23,7 @@ public typealias PlatformFontWeight = NSFont.Weight
 // A simple trait collection for macOS to maintain API compatibility
 public struct MacOSTraitCollection {
     let preferredContentSizeCategory: DynamicTypeSize
-    
+
     init(preferredContentSizeCategory: DynamicTypeSize) {
         self.preferredContentSizeCategory = preferredContentSizeCategory
     }

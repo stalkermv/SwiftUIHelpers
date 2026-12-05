@@ -1,8 +1,3 @@
-//
-//  View+TextSelectionGroup.swift
-//  SwiftUIHelpersUnsafe
-//
-
 import Darwin
 import SwiftUI
 import os

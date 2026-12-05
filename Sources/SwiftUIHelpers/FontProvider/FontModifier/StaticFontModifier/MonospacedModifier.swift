@@ -10,7 +10,7 @@ import AppKit
 
 struct MonospacedModifier: StaticFontModifier {
     init() {}
-    
+
     func modify(_ fontDescriptor: inout PlatformFontDescriptor) {
         let designModifier = DesignModifier(.monospaced)
         designModifier.modify(&fontDescriptor)

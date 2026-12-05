@@ -1,9 +1,3 @@
-//
-//  Binding+Equals.swift
-//
-//  Created by Valeriy Malishevskyi on 21.08.2023.
-//
-
 import SwiftUI
 
 public extension Binding {

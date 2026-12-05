@@ -1,10 +1,3 @@
-//
-//  UIColor+ColorScheme.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 05.08.2024.
-//
-
 #if canImport(UIKit) && !os(watchOS)
 import SwiftUI
 

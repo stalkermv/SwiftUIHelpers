@@ -1,14 +1,7 @@
-//
-//  DynamicTypeSize+ContentSizeCategory.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 12.07.2024.
-//
-
 import SwiftUI
 
 extension ContentSizeCategory {
-    
+
     /// Initializes a `ContentSizeCategory` from a corresponding `DynamicTypeSize` value.
     ///
     /// This initializer provides a mapping between SwiftUI's `DynamicTypeSize` and UIKit's

@@ -14,11 +14,11 @@ extension PlatformFont {
         #else
         let traits = PlatformTraitCollection(preferredContentSizeCategory: dynamicTypeSize)
         #endif
-        
+
         if let provider = font.getFontProvider() {
             return provider.font(with: traits)
         }
-        
+
         #if canImport(UIKit)
         return .preferredFont(forTextStyle: .body)
         #else
@@ -34,7 +34,7 @@ extension Font {
         guard let provider = mirror.descendant("provider", "base") else {
             return nil
         }
-        
+
         return resolveFontProvider(provider)
     }
 
@@ -67,17 +67,17 @@ extension Font {
                   let size = mirror.descendant("size") as? CGFloat else {
                 return nil
             }
-            
+
             let textStyle = mirror.descendant("textStyle") as? Font.TextStyle
             return NamedProvider(name: name, size: size, textStyle: textStyle.map(PlatformTextStyle.init))
         case "TextStyleProvider":
             guard let style = mirror.descendant("style") as? Font.TextStyle else {
                 return nil
             }
-            
+
             let design = mirror.descendant("design") as? Font.Design
             let weight = mirror.descendant("weight") as? Font.Weight
-            
+
             return TextStyleProvider(
                 style: .init(style),
                 design: design.map(PlatformSystemDesign.init),
@@ -88,12 +88,12 @@ extension Font {
                   let provider = base.getFontProvider() else {
                 return nil
             }
-            
+
             guard let weight = mirror.descendant("modifier", "weight") as? Font.Weight else {
                 return nil
             }
             let weightModifier = WeightModifier(weight: PlatformFontWeight(weight))
-            
+
             return ModifierProvider.init(base: provider, modifier: weightModifier)
         default:
             return nil

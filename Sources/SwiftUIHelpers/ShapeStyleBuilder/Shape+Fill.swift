@@ -1,10 +1,3 @@
-//
-//  Shape+Fill.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 22.07.2025.
-//
-
 import SwiftUI
 
 extension Shape {

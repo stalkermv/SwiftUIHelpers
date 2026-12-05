@@ -1,10 +1,3 @@
-//
-//  UIFontDescriptor.SystemDesign+Font.Design.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 12.07.2024.
-//
-
 #if canImport(UIKit)
 import SwiftUI
 

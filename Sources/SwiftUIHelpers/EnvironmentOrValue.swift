@@ -1,10 +1,3 @@
-//
-//  EnvironmentOrValue.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 13.09.2024.
-//
-
 import SwiftUI
 
 /// A property wrapper that provides a value from the environment if available, or falls back to a manually-supplied value.

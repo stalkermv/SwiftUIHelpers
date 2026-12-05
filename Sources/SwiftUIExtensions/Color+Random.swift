@@ -1,10 +1,3 @@
-//
-//  Color+Random.swift
-//  
-//
-//  Created by Valeriy Malishevskyi on 31.07.2023.
-//
-
 import SwiftUI
 
 extension Color {

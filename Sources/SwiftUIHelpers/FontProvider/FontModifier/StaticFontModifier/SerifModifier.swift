@@ -10,7 +10,7 @@ import AppKit
 
 struct SerifModifier: StaticFontModifier {
     init() {}
-    
+
     func modify(_ fontDescriptor: inout PlatformFontDescriptor) {
         let designModifier = DesignModifier(.serif)
         designModifier.modify(&fontDescriptor)

@@ -1,10 +1,3 @@
-//
-//  View+DynamicTypeSizeHidden.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 10.04.2025.
-//
-
 #if canImport(UIKit)
 import SwiftUI
 
@@ -18,9 +11,9 @@ extension View {
 
 struct DynamicTypeSizeHiddenModifier: ViewModifier {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    
+
     let categories: any RangeExpression<DynamicTypeSize>
-    
+
     func body(content: Content) -> some View {
         content
             .hidden(categories.contains(dynamicTypeSize), remove: true)

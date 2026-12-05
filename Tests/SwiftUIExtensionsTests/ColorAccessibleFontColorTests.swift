@@ -1,8 +1,3 @@
-//
-//  ColorAccessibleFontColorTests.swift
-//  SwiftUIHelpers
-//
-
 import SwiftUI
 import Testing
 @testable import SwiftUIExtensions

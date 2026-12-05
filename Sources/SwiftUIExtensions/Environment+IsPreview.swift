@@ -1,10 +1,3 @@
-//
-//  Environment+IsPreview.swift
-//  
-//
-//  Created by Valeriy Malishevskyi on 17.08.2023.
-//
-
 import SwiftUI
 
 // MARK: - Environment Key for SwiftUI Preview Detection

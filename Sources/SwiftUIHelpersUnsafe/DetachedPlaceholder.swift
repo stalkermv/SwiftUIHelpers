@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 06.05.2024.
-//
-
 import SwiftUI
 
 public typealias EmptyDetached = _EmptyDetached

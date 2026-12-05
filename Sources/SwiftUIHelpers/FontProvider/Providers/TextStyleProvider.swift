@@ -19,18 +19,18 @@ struct TextStyleProvider: FontProvider {
     let style: PlatformTextStyle
     let design: PlatformSystemDesign?
     let weight: PlatformFontWeight?
-    
+
     func fontDescriptor(with traitCollection: PlatformTraitCollection?) -> PlatformFontDescriptor {
         #if canImport(UIKit)
         var descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: style, compatibleWith: traitCollection)
         #else
         var descriptor = NSFontDescriptor.preferredFontDescriptor(forTextStyle: style)
         #endif
-        
+
         if let design = design {
             descriptor = descriptor.withDesign(design) ?? descriptor
         }
-        
+
         if let weight = weight {
             var traits: [PlatformFontDescriptor.TraitKey: Any] = [:]
             #if canImport(UIKit)
@@ -47,7 +47,7 @@ struct TextStyleProvider: FontProvider {
             descriptor = descriptor.addingAttributes([.traits: traits])
             #endif
         }
-        
+
         return descriptor
     }
 }

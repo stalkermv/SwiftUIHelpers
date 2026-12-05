@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 06.05.2024.
-//
-
 import SwiftUI
 
 extension View {
@@ -9,7 +5,7 @@ extension View {
     public func safeAreaInsets(_ insets: EdgeInsets) -> some View {
         _safeAreaInsets(insets)
     }
-    
+
     @_disfavoredOverload
     public func safeAreaInsets(_ edges: Edge.Set = .all, _ length: CGFloat) -> some View {
         let edgeInsets = EdgeInsets(

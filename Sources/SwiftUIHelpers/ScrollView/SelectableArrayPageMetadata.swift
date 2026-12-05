@@ -1,10 +1,3 @@
-//
-//  SelectableArrayPageMetadata.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 28.09.2024.
-//
-
 import SwiftUI
 
 public struct SelectableArrayPageMetadata: Equatable {
@@ -28,7 +21,7 @@ extension SelectableArrayPageMetadata {
     public struct FormatStyle: SwiftUI.FormatStyle {
         public typealias FormatInput = SelectableArrayPageMetadata
         public typealias FormatOutput = String
-        
+
         public func format(_ value: FormatInput) -> FormatOutput {
             "\(value.index + 1) / \(value.count)"
         }

@@ -1,10 +1,3 @@
-//
-//  View+ScrollDisabledPhase.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 16.07.2026.
-//
-
 import SwiftUI
 
 extension View {

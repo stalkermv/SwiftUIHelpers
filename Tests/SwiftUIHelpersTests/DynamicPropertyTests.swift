@@ -1,7 +1,3 @@
-//
-//  DynamicPropertyTests.swift
-//  SwiftUIHelpers
-//
 //  Probes StateOrBinding and EnvironmentOrValue outside of a SwiftUI render loop.
 //  See "Known limitations" note below.
 

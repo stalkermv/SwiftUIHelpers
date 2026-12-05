@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 05.11.2026.
-//
-
 import SwiftUI
 
 extension View {

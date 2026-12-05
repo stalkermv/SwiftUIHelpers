@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 19.03.2024.
-//
-
 import SwiftUI
 
 extension Binding {

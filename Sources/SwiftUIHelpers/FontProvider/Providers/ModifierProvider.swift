@@ -12,7 +12,7 @@ import SwiftUI
 struct ModifierProvider: FontProvider {
     let base: FontProvider
     let modifier: FontModifier
-    
+
     func fontDescriptor(with traitCollection: PlatformTraitCollection?) -> PlatformFontDescriptor {
         var descriptor = base.fontDescriptor(with: traitCollection)
 

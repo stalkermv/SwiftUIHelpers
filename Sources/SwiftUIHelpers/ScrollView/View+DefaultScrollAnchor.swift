@@ -1,10 +1,3 @@
-//
-//  View+DefaultScrollAnchor.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 28.09.2024.
-//
-
 import SwiftUI
 
 extension View {

@@ -1,10 +1,3 @@
-//
-//  BindingTests.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 03.05.2025.
-//
-
 import SwiftUI
 import Testing
 @testable import SwiftUIExtensions
@@ -29,19 +22,19 @@ struct BindingTests {
             let id: Int
             let name: String
         }
-        
+
         let items = [
             Item(id: 1, name: "One"),
             Item(id: 2, name: "Two"),
             Item(id: 3, name: "Three")
         ]
-        
+
         var selected: Item? = items[0]
         let selectedBinding = Binding<Item?>(
             get: { selected },
             set: { selected = $0 }
         )
-        
+
         let idBinding = Binding<Int?>(
             selectedBinding,
             key: \.id,
@@ -55,7 +48,7 @@ struct BindingTests {
         selected = nil
         #expect(idBinding.wrappedValue == nil)
     }
-    
+
     @Test("Nil-coalescing binding falls back to default and writes through")
     func bindingNilCoalescingOperator() {
         var value: Int? = nil

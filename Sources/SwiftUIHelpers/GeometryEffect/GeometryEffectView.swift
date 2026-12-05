@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 22.02.2024.
-//
-
 import SwiftUI
 
 /// A modifier that applies a custom effect to a view based on its geometry.
@@ -13,7 +9,7 @@ import SwiftUI
 public struct GeometryEffectView<Root: View, Content: View>: View {
     var root: Root
     var content: @MainActor (Root, GeometryEffectProxy) -> Content
-    
+
     public init(
         root: Root,
         @ViewBuilder content: @MainActor @escaping (Root, GeometryEffectProxy) -> Content
@@ -21,7 +17,7 @@ public struct GeometryEffectView<Root: View, Content: View>: View {
         self.root = root
         self.content = content
     }
-    
+
     public var body: some View {
         root
             .hidden()
@@ -51,21 +47,21 @@ struct GeometryProxyWrapper: ViewModifier {
     private let localFrame: CGRect?
     private let globalFrame: CGRect?
     private let proxy: EquatableGeometryProxy?
-    
+
     public let safeAreaInsets: EdgeInsets
-    
+
     public var size: CGSize {
         proxy?.proxy.size ?? .zero
     }
-    
+
     public nonisolated init(_ geometry: GeometryProxy) {
         localFrame = geometry.frame(in: .local)
         globalFrame = geometry.frame(in: .global)
-       
+
         safeAreaInsets = geometry.safeAreaInsets
                 proxy = EquatableGeometryProxy(geometry)
     }
-    
+
     public func _frame(in coordinateSpace: CoordinateSpace) -> CGRect? {
         switch coordinateSpace {
         case .local:
@@ -76,7 +72,7 @@ struct GeometryProxyWrapper: ViewModifier {
             guard let result = proxy?.proxy.frame(in: coordinateSpace) else {
                 return nil
             }
-            
+
             return result
         default:
             return nil
@@ -92,11 +88,11 @@ struct GeometryProxyWrapper: ViewModifier {
 
 private struct EquatableGeometryProxy: Equatable, @unchecked Sendable {
     let proxy: GeometryProxy
-    
+
     init(_ proxy: GeometryProxy) {
         self.proxy = proxy
     }
-    
+
     static func == (lhs: EquatableGeometryProxy, rhs: EquatableGeometryProxy) -> Bool {
         true
     }
@@ -104,7 +100,7 @@ private struct EquatableGeometryProxy: Equatable, @unchecked Sendable {
 
 struct GeometryEffectProxyPreferenceKey: PreferenceKey {
     static let defaultValue: GeometryEffectProxy? = nil
-    
+
     static func reduce(value: inout Value, nextValue: () -> Value) {
         let next = nextValue()
         let isChanged = value != next

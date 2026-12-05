@@ -1,10 +1,3 @@
-//
-//  View+Hidden.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 18.08.2024.
-//
-
 import SwiftUI
 
 extension View {

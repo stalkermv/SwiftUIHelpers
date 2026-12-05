@@ -1,8 +1,3 @@
-//
-//  TextSelectionGroupTests.swift
-//  SwiftUIHelpersUnsafeTests
-//
-
 import SwiftUI
 import Testing
 @testable import SwiftUIHelpersUnsafe

@@ -1,10 +1,3 @@
-//
-//  FitPresentationDetent.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 09.07.2025.
-//
-
 import SwiftUI
 #if os(watchOS)
 import WatchKit

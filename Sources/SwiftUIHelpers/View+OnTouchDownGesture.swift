@@ -1,10 +1,3 @@
-//
-//  View+OnTouchDownGesture.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 02.08.2024.
-//
-
 import SwiftUI
 
 // DragGesture is not available on tvOS.

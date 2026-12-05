@@ -17,7 +17,7 @@ import AppKit
 
 struct WeightModifier: FontModifier {
     let weight: PlatformFontWeight
-    
+
     func modify(_ fontDescriptor: inout PlatformFontDescriptor) {
         #if canImport(UIKit)
         fontDescriptor = fontDescriptor.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]])

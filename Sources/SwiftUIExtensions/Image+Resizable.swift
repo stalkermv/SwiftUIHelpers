@@ -1,10 +1,3 @@
-//
-//  Image+Resizable.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 11.07.2024.
-//
-
 import SwiftUI
 
 extension Image {

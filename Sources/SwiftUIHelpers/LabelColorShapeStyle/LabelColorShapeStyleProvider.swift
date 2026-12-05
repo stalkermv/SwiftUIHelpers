@@ -1,10 +1,3 @@
-//
-//  LabelColorShapeStyleProvider.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 04.06.2025.
-//
-
 #if canImport(UIKit)
 import SwiftUI
 
@@ -24,19 +17,19 @@ extension ShapeStyle where Self: LabelColorShapeStyleProvider {
 
 struct LabelColorShapeStyle<Shape: LabelColorShapeStyleProvider>: ShapeStyle {
     private var resolve: Shape
-    
+
     init(_ style: Shape) {
         resolve = style
     }
-    
+
     func resolve(in environment: EnvironmentValues) -> Color {
         resolve.resolveLabel(in: environment)
     }
-    
+
     func _apply(to shape: inout SwiftUI._ShapeStyle_Shape) {
         let mirror = Mirror(reflecting: shape)
         var applied = false
-        
+
         for child in mirror.children {
             if let label = child.label, label == "environment" {
                 if let environment = child.value as? EnvironmentValues {
@@ -49,7 +42,7 @@ struct LabelColorShapeStyle<Shape: LabelColorShapeStyleProvider>: ShapeStyle {
                 break
             }
         }
-        
+
         if !applied {
             resolve(in: EnvironmentValues())._apply(to: &shape)
         }

@@ -39,9 +39,9 @@ struct SystemProvider: FontProvider {
         #else
         let descriptor = NSFont.systemFont(ofSize: NSFont.systemFontSize).fontDescriptor
         #endif
-        
+
         let attributes = Self.descriptorAttributes(size: size, weight: weight)
-        
+
         return descriptor
             .withDesign(design)?
             .addingAttributes(attributes) ?? descriptor
