@@ -315,7 +315,7 @@ These types stay in `SwiftUIHelpers` because the author's apps rely on them and 
 | B15 | `NamedProvider` descriptor attribute | `.family: name` — silently wrong face | `.name: name` (PostScript name) — fixes broken named-font rendering |
 | B16 | `LabelColorShapeStyle` crash | `fatalError("Unable to cast environment")` | Graceful fallback + debug `assertionFailure` |
 | B17 | Hover group finalized | `HoverVisibilityCondition` enum (unused) | Enum removed; `IsGroupHoveringEnvironmentKey` made internal |
-| B18 | `swift-log` removed | `Logger.hierarchicalPalette` diagnostic logger | Removed — diagnostic-only; consumers never configured it |
+| B18 | `Logger.hierarchicalPalette` removed | Diagnostic logger | Removed — diagnostic-only; consumers never configured it |
 | B19 | GeometryEffect API | Deprecated `View.geometryEffect` overload with circular message | `View.geometryEffectLayer(_:)` — rename at call sites |
 | B20 | `Binding.boolean` property → method | `$x.boolean` | `$x.boolean()` — append `()` at all call sites |
 | B21 | `Binding(_, equals:)` initializer → method | `Binding($x, equals: v)` | `$x.equals(v)` — replace initializer call with method call |

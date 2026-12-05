@@ -1,6 +1,6 @@
 import Darwin
 import SwiftUI
-import os
+import Logging
 
 extension View {
     /// Groups selectable `Text` views inside this view into one text-selection region.
@@ -133,7 +133,7 @@ public struct TextSelectionGroupModifier: ViewModifier, Sendable {
             }
         }
 
-        Logger(subsystem: "SwiftUIHelpersUnsafe", category: "TextSelectionGroup")
+        Logger(label: "SwiftUIHelpers.TextSelectionGroup")
             .info("The private SwiftUI text selection group modifier was not found on this OS; textSelectionGroup() does nothing.")
         return nil
     }()

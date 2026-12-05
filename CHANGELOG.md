@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Changed
+
+- `SwiftUIHelpersUnsafe` logs through [swift-log](https://github.com/apple/swift-log) with the label `SwiftUIHelpers.TextSelectionGroup`, so the package now depends on it.
+
 ### Added
 
 - `View.position(point:)` places the center of a view at a unit point of the space it is offered, such as `.topTrailing`.
