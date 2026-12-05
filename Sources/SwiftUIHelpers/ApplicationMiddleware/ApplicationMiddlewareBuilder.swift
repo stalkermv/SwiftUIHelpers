@@ -76,6 +76,4 @@ public struct ApplicationMiddlewareBuilder {
     ) -> ModifiedContent<ModifiedContent<ModifiedContent<ModifiedContent<ModifiedContent<ModifiedContent<ModifiedContent<M1, M2>, M3>, M4>, M5>, M6>, M7>, M8> {
         middleware1.concat(middleware2).concat(middleware3).concat(middleware4).concat(middleware5).concat(middleware6).concat(middleware7).concat(middleware8)
     }
-
-
 }

@@ -31,8 +31,8 @@ public extension Color {
             c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
         }
         let L = 0.2126 * linearize(red)
-              + 0.7152 * linearize(green)
-              + 0.0722 * linearize(blue)
+            + 0.7152 * linearize(green)
+            + 0.0722 * linearize(blue)
         return L > 0.179 ? .black : .white
     }
 }

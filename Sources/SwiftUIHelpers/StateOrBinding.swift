@@ -11,28 +11,28 @@ public enum StateOrBinding<Value>: DynamicProperty {
     public var wrappedValue: Value {
         get {
             switch self {
-                case .state(let state):
-                    return state.wrappedValue
-                case .binding(let binding):
-                    return binding.wrappedValue
+            case .state(let state):
+                return state.wrappedValue
+            case .binding(let binding):
+                return binding.wrappedValue
             }
         }
         nonmutating set {
             switch self {
-                case .state(let state):
-                    state.wrappedValue = newValue
-                case .binding(let binding):
-                    binding.wrappedValue = newValue
+            case .state(let state):
+                state.wrappedValue = newValue
+            case .binding(let binding):
+                binding.wrappedValue = newValue
             }
         }
     }
 
     public var projectedValue: Binding<Value> {
         switch self {
-            case .state(let state):
-                return state.projectedValue
-            case .binding(let binding):
-                return binding
+        case .state(let state):
+            return state.projectedValue
+        case .binding(let binding):
+            return binding
         }
     }
 
@@ -54,11 +54,11 @@ public enum StateOrBinding<Value>: DynamicProperty {
 
     public mutating func update() {
         switch self {
-            case .state(var state):
-                state.update()
-                self = .state(state)
-            case .binding:
-                break
+        case .state(var state):
+            state.update()
+            self = .state(state)
+        case .binding:
+            break
         }
     }
 }

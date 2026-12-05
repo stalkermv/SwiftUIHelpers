@@ -7,7 +7,6 @@ extension View {
     }
 }
 
-
 extension View {
     /// Add a background layer, affecting the default background color.
     public func addingBackgroundLayer() -> some View {

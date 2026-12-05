@@ -100,5 +100,4 @@ enum HierarchicalPaletteIntrospection {
 
         return Int(digits)
     }
-
 }
