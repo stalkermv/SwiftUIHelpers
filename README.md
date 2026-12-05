@@ -290,7 +290,7 @@ These types stay in `SwiftUIHelpers` because the author's apps rely on them and 
 
 ## Known limitations
 
-> These probes instantiate `StateOrBinding` and `EnvironmentOrValue` directly outside SwiftUI's render loop, which means `@State`'s internal `_value` node is `nil` throughout every test. Reads fall back to the `initialValue` captured at init time, and writes via `wrappedValue` setter are no-ops (the setter calls through to a nil node). Consequently, the state round-trip test cannot assert a specific post-write value and instead only verifies the call does not crash. `update()` is similarly a no-op outside a live View body, so calling it here proves absence of crashes, not correctness of SwiftUI graph registration. `EnvironmentOrValue` with a key-path init reads from a freshly constructed `EnvironmentValues()` default rather than from any injected environment, so the returned value reflects the platform default (typically `.light` for `colorScheme`) rather than any real environment. These wrappers are designed for use inside live SwiftUI view bodies; verify behavior in previews before relying on them.
+`StateOrBinding` and `EnvironmentOrValue` are meant to be used inside a view. Outside one, SwiftUI has not installed their storage: a `StateOrBinding` that owns its state ignores writes and keeps the initial value, and an `EnvironmentOrValue` created from a key path reads the default of `EnvironmentValues`.
 
 ---
 
