@@ -1,10 +1,5 @@
-//
-//  NamedProvider.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 12.07.2024.
-//
-
+// FontProvider relies on UITraitCollection/UIFontMetrics, which watchOS does not have.
+#if !os(watchOS)
 import SwiftUI
 
 #if canImport(UIKit)
@@ -32,8 +27,9 @@ struct NamedProvider: FontProvider {
         }
 
         return PlatformFontDescriptor(fontAttributes: [
-            .family: name,
+            .name: name,
             .size: scaledSize
         ])
     }
 }
+#endif

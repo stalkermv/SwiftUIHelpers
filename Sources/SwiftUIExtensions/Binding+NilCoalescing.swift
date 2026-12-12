@@ -1,10 +1,3 @@
-//
-//  Binding+??.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 14.07.2024.
-//
-
 import SwiftUI
 
 public extension Binding where Value: Sendable {

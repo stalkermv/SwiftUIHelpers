@@ -1,11 +1,7 @@
-//
-//  View+OnTouchDownGesture.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 02.08.2024.
-//
-
 import SwiftUI
+
+// DragGesture is not available on tvOS.
+#if !os(tvOS)
 
 extension View {
     public func onTouchDownGesture(callback: @escaping (Bool) -> Void) -> some View {
@@ -34,3 +30,4 @@ private struct OnTouchDownGestureModifier: ViewModifier {
                 })
     }
 }
+#endif

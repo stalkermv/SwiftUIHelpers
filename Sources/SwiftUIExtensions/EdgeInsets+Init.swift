@@ -1,10 +1,3 @@
-//
-//  EdgeInsets+Init.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 01.08.2024.
-//
-
 import SwiftUI
 
 extension EdgeInsets {

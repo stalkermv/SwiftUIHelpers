@@ -1,16 +1,11 @@
-//
-//  ModifierProvider.swift
-//  SwiftUIHelpers
-//
-//  Created by Valeriy Malishevskyi on 12.07.2024.
-//
-
+// FontProvider relies on UITraitCollection/UIFontMetrics, which watchOS does not have.
+#if !os(watchOS)
 import SwiftUI
 
 struct ModifierProvider: FontProvider {
     let base: FontProvider
     let modifier: FontModifier
-    
+
     func fontDescriptor(with traitCollection: PlatformTraitCollection?) -> PlatformFontDescriptor {
         var descriptor = base.fontDescriptor(with: traitCollection)
 
@@ -19,3 +14,4 @@ struct ModifierProvider: FontProvider {
         return descriptor
     }
 }
+#endif
