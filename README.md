@@ -315,10 +315,11 @@ These types stay in `SwiftUIHelpers` because the author's apps rely on them and 
 | B15 | `NamedProvider` descriptor attribute | `.family: name` — silently wrong face | `.name: name` (PostScript name) — fixes broken named-font rendering |
 | B16 | `LabelColorShapeStyle` crash | `fatalError("Unable to cast environment")` | Graceful fallback + debug `assertionFailure` |
 | B17 | Hover group finalized | `HoverVisibilityCondition` enum (unused) | Enum removed; `IsGroupHoveringEnvironmentKey` made internal |
-| B18 | `Logger.hierarchicalPalette` removed | Diagnostic logger | Removed — diagnostic-only; consumers never configured it |
+| B18 | `Logger.hierarchicalPalette` removed | `os.Logger` diagnostic | Removed — nothing logs under that name. `SwiftUIHelpersUnsafe` now logs through [swift-log](https://github.com/apple/swift-log) (see B22) |
 | B19 | GeometryEffect API | Deprecated `View.geometryEffect` overload with circular message | `View.geometryEffectLayer(_:)` — rename at call sites |
 | B20 | `Binding.boolean` property → method | `$x.boolean` | `$x.boolean()` — append `()` at all call sites |
 | B21 | `Binding(_, equals:)` initializer → method | `Binding($x, equals: v)` | `$x.equals(v)` — replace initializer call with method call |
+| B22 | swift-log dependency | No logging dependency | The package depends on swift-log 1.6 or later, and `SwiftUIHelpersUnsafe` logs with the label `SwiftUIHelpers.TextSelectionGroup` (one `info` message when the private text selection group modifier is missing on the OS). SwiftPM resolves the dependency; nothing to change unless you pin swift-log. Until the app calls `LoggingSystem.bootstrap`, swift-log writes to standard error |
 
 ---
 
