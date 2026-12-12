@@ -12,7 +12,7 @@ let package = Package(
         .library(name: "SwiftUIHelpersUnsafe", targets: ["SwiftUIHelpersUnsafe"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/stalkermv/SwiftHelpers.git", from: "1.0.0"),
+        .package(url: "https://github.com/stalkermv/SwiftHelpers.git", from: "2.0.0-beta.1"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.6.0"),
     ],
     targets: [

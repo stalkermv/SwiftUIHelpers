@@ -4,10 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 2.0.0-beta.3 - 2026-12-12
+
 ### Changed
 
-- `.presentationDetent(.fit)` no longer reads the screen size. Until the content is measured the sheet uses the `.medium` detent instead of half the screen height; measured heights are unchanged. Content that fills all the space it is given now ends up at the medium height.
+- Depends on SwiftHelpers 2.0.0-beta.1 or later (was 1.x), so the minimum deployments of that package apply: iOS 17, macOS 14, tvOS 17, watchOS 10.
+- `.presentationDetent(.fit)` no longer reads the screen size. Until the content is measured the sheet uses the `.medium` detent instead of half the screen height; measured heights are unchanged. Content that fills all the space it is given now ends up at the medium height on iPad (it was half the screen).
 - `SwiftUIHelpersUnsafe` logs through [swift-log](https://github.com/apple/swift-log) with the label `SwiftUIHelpers.TextSelectionGroup`, so the package now depends on it.
+- `View.presentationDetent(_:)` is the public API again, as in 1.x: `.presentationDetent(.fit)`. The detent type is still named `FitPresentationDetent` so that it does not clash with SwiftUI's `PresentationDetent`; call sites only write `.fit`.
 
 ### Added
 
@@ -17,21 +21,19 @@ All notable changes to this project are documented in this file.
 
 - `View.position(point:in:)`. Now that the coordinate space no longer changes where the view lands, use `position(point:)`.
 
+### Removed
+
+- `View.fitPresentationDetent()`, which existed only in `2.0.0-beta.1` and `2.0.0-beta.2`. Use `.presentationDetent(.fit)`.
+
 ### Fixed
 
 - `geometryEffectLayer(_:)` runs the effect inside its `GeometryReader` instead of carrying the `GeometryProxy` out through a preference. The effect now has the geometry in the first layout pass, and a nested layer can no longer pick up another layer's proxy.
 - `position(point:in:)` places the view correctly when the frame is measured in `.global` or a named coordinate space. The point is now converted back to the parent's local coordinates before positioning; before, a nonlocal frame origin was added on top and the view landed off target.
 - README examples for `StateOrBinding`, `EnvironmentOrValue`, `StatefulContainer` and `SelectableArray` now match the public API and compile. The `EnvironmentOrValue` documentation shows how to pass an explicit value.
 
-## 2.0.0-beta.3 - 2026-11-24
+### Known issues
 
-### Changed
-
-- `View.presentationDetent(_:)` is the public API again, as in 1.x: `.presentationDetent(.fit)`. The detent type is still named `FitPresentationDetent` so that it does not clash with SwiftUI's `PresentationDetent`; call sites only write `.fit`.
-
-### Removed
-
-- `View.fitPresentationDetent()`, which existed only in `2.0.0-beta.1` and `2.0.0-beta.2`. Use `.presentationDetent(.fit)`.
+- `.presentationDetent(.fit)` around content that fills all the space it is offered, such as `Color.clear.frame(maxHeight: .infinity)`, shrinks the sheet step by step to a sliver on iPhone in portrait: the measured height becomes the detent, which gives the content less room. This is the same in `2.0.0-beta.2`. Give such content a height of its own.
 
 ## 2.0.0-beta.2 - 2026-11-23
 

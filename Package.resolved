@@ -1,13 +1,22 @@
 {
-  "originHash" : "40a399958a030d794f65ab8db0569c910bf7f9c2ddcf4c252aaf7e7391771158",
+  "originHash" : "72afb363b350e01592d7e31192f4f2215d806bfdb3fbeac287bf3c7d0c97facd",
   "pins" : [
+    {
+      "identity" : "swift-log",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-log.git",
+      "state" : {
+        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
+        "version" : "1.17.2"
+      }
+    },
     {
       "identity" : "swifthelpers",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stalkermv/SwiftHelpers.git",
       "state" : {
-        "revision" : "b66dc865eae22bdf7149cfb0e59fbcfd059b719e",
-        "version" : "1.0.2"
+        "revision" : "b6a6276256384ff88bc5c617427bf5a6441459de",
+        "version" : "2.0.0-beta.1"
       }
     }
   ],
